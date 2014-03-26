@@ -1,0 +1,26 @@
+{
+    "name": "axioma/group-permission-bundle",
+    "description": "Add group permissions to Symfony standard edition",
+    "keywords": ["grouppermission"],
+    "type": "library",
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "Dmitry Sizov",
+            "email": "sizeofdima@gmail.com"
+        }
+    ],
+
+    "autoload": {
+        "psr-0": {
+            "Axioma\\GroupPermissionBundle": ""
+        }
+    },
+
+    "require": {
+        "knplabs/knp-menu-bundle": "~1.1"
+    },
+
+    "target-dir": "Axioma/GroupPermissionBundle",
+    "minimum-stability": "dev"
+}
