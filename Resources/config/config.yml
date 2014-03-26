@@ -1,0 +1,12 @@
+# Sonata User Configuration
+sonata_user:
+    class:
+        user: Axioma\GroupPermissionBundle\Entity\User
+        group: Axioma\GroupPermissionBundle\Entity\Group
+    admin:                  # Admin Classes
+           user:
+               class:          Axioma\GroupPermissionBundle\Admin\UserAdmin
+               class:          Axioma\GroupPermissionBundle\Admin\GroupAdmin
+
+    security_acl: false
+    manager_type: orm # can be orm or mongodb
