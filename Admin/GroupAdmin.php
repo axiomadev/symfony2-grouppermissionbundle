@@ -13,9 +13,13 @@ use Axioma\GroupPermissionBundle\Form\EventListener\UserRolesSubscriber;
 
 class GroupAdmin extends SonataGroupAdmin
 {
+    protected $baseRouteName = 'group_permission';
+    protected $baseRoutePattern = 'group_permission';
+    protected $classnameLabel = 'group_permission';
+
     public function getIcon()
     {
-        return 'bundles/platform/icons/group.png';
+        return 'bundles/grouppermission/icons/group.png';
     }
 
     /**

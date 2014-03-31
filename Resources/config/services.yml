@@ -1,7 +1,7 @@
 services:
     axioma.group.permission.admin.group:
         class: Axioma\GroupPermissionBundle\Admin\GroupAdmin
-        arguments: [~,Axioma\GroupPermissionBundle\Entity\Group,Axioma\GroupPermissionBundle\Admin\GroupAdmin,@service_container]
+        arguments: [~,Axioma\GroupPermissionBundle\Entity\Group,null,@service_container]
         tags:
             - {name: sonata.admin, manager_type: orm, group: Служебные, label: Контроль доступа}
 
@@ -15,3 +15,7 @@ services:
         arguments: ["@doctrine.orm.entity_manager","@service_container"]
         tags:
              - { name: form.type, alias: admin_acl }
+
+    axioma.admin:
+        class: Axioma\GroupPermissionBundle\Admin\AxiomaAdmin
+        arguments: ["@doctrine.orm.entity_manager"]
