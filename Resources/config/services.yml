@@ -1,9 +1,9 @@
 services:
-    axioma.group.permission.admin.group:
-        class: Axioma\GroupPermissionBundle\Admin\GroupAdmin
-        arguments: [~,Axioma\GroupPermissionBundle\Entity\Group,null,@service_container]
-        tags:
-            - {name: sonata.admin, manager_type: orm, group: Служебные, label: Контроль доступа}
+#    axioma.group.permission.admin.group:
+#        class: Axioma\GroupPermissionBundle\Admin\GroupAdmin
+#        arguments: [null,Axioma\GroupPermissionBundle\Entity\Group,null]
+#        tags:
+#            - {name: sonata.admin, manager_type: orm, group: Служебные, label: Контроль доступа}
 
     axioma.group.permission.remove_acl.admin.extension:
         class: Axioma\GroupPermissionBundle\Admin\RemoveAclAdminExtension

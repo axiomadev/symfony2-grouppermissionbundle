@@ -32,6 +32,14 @@ class GroupAdmin extends SonataGroupAdmin
         );
     }
 
+    public function getFormTheme()
+    {
+        return array_merge(
+            parent::getFormTheme(),
+            array('GroupPermissionBundle:Form:fields.html.twig')
+        );
+    }
+
     /**
      * Get Admin Batch Actions
      *

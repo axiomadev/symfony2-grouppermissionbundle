@@ -29,6 +29,30 @@ Installation
     - Enable bundle in AppKernel.php:
         "new Axioma\GroupPermissionBundle\GroupPermissionBundle(),"
 
+    - Add this admin service
+
+    #    axioma.group.permission.admin.group:
+    #        class: Axioma\GroupPermissionBundle\Admin\GroupAdmin
+    #        arguments: [null,Axioma\GroupPermissionBundle\Entity\Group,null]
+    #        tags:
+    #            - {name: sonata.admin, manager_type: orm, group: Служебные, label: Контроль доступа}
+
+    Where Axioma\GroupPermissionBundle\Entity\Group is FOS group class (can be changed by yours)
+
+    - Be sure that you use sonata acl handler. In config.yml:
+
+    sonata_admin:
+        security:
+            handler: sonata.admin.security.handler.acl
+            # acl security information
+            information:
+                GUEST:    [VIEW, LIST]
+                STAFF:    [EDIT, LIST, CREATE]
+                EDITOR:   [OPERATOR, EXPORT]
+                ADMIN:    [MASTER]
+            admin_permissions: [CREATE, LIST, DELETE, UNDELETE, EXPORT, OPERATOR, MASTER]
+
+
     - Update your database schema:
         php app/console doctrine:schema:update --force
 

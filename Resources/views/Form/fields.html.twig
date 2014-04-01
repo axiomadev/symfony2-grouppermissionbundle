@@ -1,34 +1,5 @@
 {% extends 'form_div_layout.html.twig' %}
 
-{% block image_widget %}
-    {% spaceless %}
-        {% if errors %}
-            <div class="help-block">
-                {{ form_errors(form) }}
-            </div>
-        {% endif %}
-        {% if image_url is not null %}
-            {# Image already exists #}
-            <div class="field-image-container" data-prototype="{{ form_widget(form)|e }}">
-
-                <div class="image">
-                    <img src="{{ '/' ~ upload_path ~ '/' ~ image_url }}"/>
-                </div>
-
-                <a href="#delete" class="no-ajax delete btn btn-danger">{{ 'Delete' | trans }}</a>
-
-                {#&#123;&#35; Create hidden field for set active path &#35;&#125;#}
-                <input type="hidden" name="{{ full_name }}" value="{{ original }}"/>
-            </div>
-
-        {% else %}
-            {{ form_widget(form) }}
-        {% endif %}
-    {% endspaceless %}
-
-{% endblock %}
-
-
 {% block admin_acl_widget %}
     {% spaceless %}
         <table class="table">
