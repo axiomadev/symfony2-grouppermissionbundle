@@ -55,9 +55,6 @@ Installation
     - In security.yml (see documentation http://sonata-project.org/bundles/admin/master/doc/reference/security.html#id2):
 
     security:
-        encoders:
-            Symfony\Component\Security\Core\User\User: plaintext
-            FOS\UserBundle\Model\UserInterface: sha512
 
         acl:
             connection: default
@@ -147,7 +144,7 @@ Installation
             - { path: ^/user, role: ROLE_USER }
 
             - { path: ^/.*, role: IS_AUTHENTICATED_ANONYMOUSLY }
-    
+
     parameters:
         security.acl.permission.map.class: Sonata\AdminBundle\Security\Acl\Permission\AdminPermissionMap
 
