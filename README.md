@@ -152,7 +152,7 @@ Installation
         php app/console doctrine:schema:update --force
 
     - Install new assets:
-        php app/console assets:publish web --symlink
+        php app/console assets:install web --symlink
 
     - Run php app/console sonata:admin:setup-acl
     - Run php app/console sonata:admin:generate-object-acl
