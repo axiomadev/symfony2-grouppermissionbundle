@@ -14,7 +14,7 @@
             <tbody>
             <td></td>
             {% for permission in permissions %}
-                <td><input type="checkbox" class="select_all" id="group_{{ loop.index }}">Select All</td>
+                <td><input type="checkbox" class="select_all" id="group_{{ loop.index }}"> {{ 'Select All' | trans }}</td>
             {% endfor %}
             {% for key,role in roles %}
                 <tr>

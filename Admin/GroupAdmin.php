@@ -68,7 +68,13 @@ class GroupAdmin extends SonataGroupAdmin
     protected function configureListFields(ListMapper $listMapper)
     {
         $listMapper
-            ->addIdentifier('name')
+            ->add(
+                'name',
+                null,
+                array(
+                    'label' => 'admin.group.name'
+                )
+            )
             ->add('_action',
                 'actions',
                 array(
@@ -77,7 +83,7 @@ class GroupAdmin extends SonataGroupAdmin
                         'delete' => array()
                     ),
                 )
-            );;
+            );
     }
 
     /**
@@ -90,9 +96,27 @@ class GroupAdmin extends SonataGroupAdmin
             $roles = $this->getSubject()->getRoles();
         }
 
-        $formMapper->add('name')
-            ->with('Access Control')
-            ->add('realRoles', 'admin_acl', array('required' => false, 'roles' => $roles,'label' => 'Access Control', 'data' => $this->getAdminClassRoles(), 'mapped' => false));
+        $formMapper
+            ->add(
+                'name',
+                null,
+                array(
+                    'label' => 'admin.group.name'
+                )
+            )
+            ->with('admin.group.access_control_table')
+            ->add(
+                'realRoles',
+                'admin_acl',
+                array(
+                    'required' => false,
+                    'roles' => $roles,
+                    'label' => false,
+                    'data' => $this->getAdminClassRoles(),
+                    'mapped' => false
+                )
+            );
+
         $formMapper->getFormBuilder()->addEventSubscriber(new UserRolesSubscriber($this->getConfigurationPool()->getContainer()->get('doctrine')->getManager(), $this->getConfigurationPool()->getContainer()));
     }
 
